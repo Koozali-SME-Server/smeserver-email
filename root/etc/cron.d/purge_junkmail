@@ -1,0 +1,3 @@
+# Visit all user's junkmail folders, and purge old messages
+# Do it late at night, but well before the backup - e.g. 11:25pm
+25 23 * * * root perl /etc/e-smith/events/actions/purge-junkmail-folders

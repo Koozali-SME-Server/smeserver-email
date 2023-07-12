@@ -1,0 +1,5 @@
+{
+   #fix typo; we use Status for this db , not status
+   $DB->get_prop_and_delete( 'UmFyIRoHA', 'status' );
+}
+

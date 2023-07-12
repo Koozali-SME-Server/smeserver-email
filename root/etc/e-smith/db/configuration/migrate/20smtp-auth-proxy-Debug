@@ -1,0 +1,5 @@
+{
+    my $debug = $DB->get_prop('smtp-auth-proxy','Debug')  or return;
+
+    $DB->set_prop('smtp-auth-proxy','Debug', 'disabled') if $debug eq 0;
+}

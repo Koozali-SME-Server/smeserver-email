@@ -1,0 +1,8 @@
+{
+    my $MD5Patch = $DB->get_prop_and_delete('smtp-auth-proxy','MD5Patch') or return;
+
+    if ($MD5Patch eq 'enabled')
+    {
+        $DB->set_prop('smtp-auth-proxy','Blacklist', 'CRAM-MD5 DIGEST-MD5');
+    }
+}

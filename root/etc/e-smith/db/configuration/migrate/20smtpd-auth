@@ -1,0 +1,7 @@
+{
+    my $qpsmtpd = $DB->get('qpsmtpd') or return;
+
+    my $auth = $DB->get_prop_and_delete('qpsmtpd','authentication') or return;
+
+    $qpsmtpd->merge_props('Authentication',$auth);
+}

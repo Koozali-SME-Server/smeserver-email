@@ -1,0 +1,15 @@
+{
+    my $status = $fetchmail{'status'};
+
+    if (!defined $status || $status ne "enabled")
+    {
+    }
+    else
+    {
+	my $method = $fetchmail{'Method'};
+	if (!defined $method)
+	{
+	    $OUT .= "# This service is enabled but no Method is specified";
+	}
+    }
+}

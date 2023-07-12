@@ -1,0 +1,5 @@
+{
+    my $e = $DB->get_value("EmailUnknownUser");
+    $DB->set_value("EmailUnknownUser",'returntosender')
+	if (defined $e && $e eq 'return');
+}

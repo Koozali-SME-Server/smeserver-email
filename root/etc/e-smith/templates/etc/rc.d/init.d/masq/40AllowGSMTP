@@ -1,0 +1,7 @@
+{
+    $OUT .= "\n    # Check outbound SMTP\n";
+
+    $OUT .= "    /sbin/iptables --new-chain SMTPProxy\n";
+    $OUT .= "    /sbin/iptables --append FORWARD \\\n";
+    $OUT .= "\t-p tcp --dport 25 -j SMTPProxy\n";
+}

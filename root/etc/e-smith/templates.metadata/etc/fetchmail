@@ -1,0 +1,3 @@
+PERMS=0700
+UID="qmailr"
+GID="nofiles"

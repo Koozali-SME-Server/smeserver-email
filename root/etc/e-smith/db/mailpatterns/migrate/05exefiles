@@ -1,0 +1,5 @@
+{
+    my $exefiles = $DB->get('EXEFILES') or return;
+    
+    $exefiles->delete;
+}
