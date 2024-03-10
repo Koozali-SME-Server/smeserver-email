@@ -1,6 +1,6 @@
-# Makefile for source rpm: e-smith-email
+# Makefile for source rpm: smeserver-email
 # $Id: Makefile,v 1.1 2016/02/04 23:55:00 vip-ire Exp $
-NAME := e-smith-email
+NAME := smeserver-email
 SPECFILE = $(firstword $(wildcard *.spec))
 
 define find-makefile-common

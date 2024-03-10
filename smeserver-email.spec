@@ -1,10 +1,10 @@
 # $Id: e-smith-email.spec,v 1.20 2022/08/01 18:04:52 jpp Exp $
 
-Summary: e-smith server and gateway - email module
-%define name e-smith-email
+Summary: smeserver server and gateway - email module
+%define name smeserver-email
 Name: %{name}
 %define version 5.6.0
-%define release 20
+%define release 21
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -73,10 +73,14 @@ if [ $1 -gt 1 ] ; then
   fi
 fi
 
+Provides: e-smith-email
 %description
-e-smith server and gateway software - email module.
+smeserver server and gateway software - email module.
 
 %changelog
+* Mon Mar 11 2024 rename-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 5.6.0-21.sme
+- Rename to smeserver-email [SME: 12359]
+
 * Wed Jul 12 2023 cvs2git.sh aka Brian Read <brianr@koozali.org> 5.6.0-20.sme
 - Roll up patches and move to git repo [SME: 12338]
 
