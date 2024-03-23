@@ -4,7 +4,7 @@ Summary: smeserver server and gateway - email module
 %define name smeserver-email
 Name: %{name}
 %define version 11.0.0
-%define release 1
+%define release 2
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -12,24 +12,24 @@ Group: Networking/Daemons
 Source: %{name}-%{version}.tar.xz
 
 BuildRoot: /var/tmp/%{name}-%{version}-%{release}-buildroot
-Requires: e-smith-base >= 4.15.0-39
-Requires: e-smith-tinydns >= 1.0.0-5
-Requires: e-smith-smtpd
-Requires: e-smith-mta
-Requires: e-smith-pop3
-Requires: e-smith-imap
-Requires: e-smith-lib >= 1.15.1-19
+Requires: smeserver-base >= 4.15.0-39
+Requires: smeserver-tinydns >= 1.0.0-5
+Requires: smeserver-smtpd
+Requires: smeserver-mta
+Requires: smeserver-pop3
+Requires: smeserver-imap
+Requires: smeserver-lib >= 1.15.1-19
 Requires: perl(Net::Server::Fork)
 Requires: perl(Net::SMTP)
 Requires: perl(Net::SMTP::SSL)
 Requires: perl(Authen::SASL)
 Requires: perl(Net::Server) >= 0.85 
 Requires: runit
-Requires: e-smith-formmagick >= 1.4.0-12
+Requires: smeserver-formmagick >= 1.4.0-12
 Obsoletes: e-smith-smtp-authentication
 Obsoletes: e-smith-securemail
 Conflicts: smeserver-fetchmail < 1.6-24
-BuildRequires: e-smith-devtools >= 1.13.0-03
+BuildRequires: smeserver-devtools >= 1.13.0-03
 BuildArchitectures: noarch
 AutoReqProv: no
 
@@ -78,6 +78,9 @@ Provides: e-smith-email
 smeserver server and gateway software - email module.
 
 %changelog
+* Sat Mar 23 2024 Brian Read <brianr@koozali.org>11.0.0-2.sme
+- Change Requires: e-smith- to Requires:smeserver-
+
 * Sat Mar 23 2024 Brian Read <brianr@koozali.org>11.0.0-1.sme
 - Update Release and Version to base version and 1st release for SME11 [SME: 12518]
 
