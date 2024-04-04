@@ -119,9 +119,9 @@ event_link("email-ipup", $event, "20");
 $event = "ip-change";
 
 #--------------------------------------------------
-# actions for e-smith-email-update event:
+# actions for smeserver-email-update event:
 #--------------------------------------------------
-$event = "e-smith-email-update";
+$event = "smeserver-email-update";
 # systemd-specific action mandatory for this package-update event
 event_link("systemd-reload", $event, "89");
 event_link("systemd-default", $event, "88");
