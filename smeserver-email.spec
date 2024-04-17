@@ -4,7 +4,7 @@ Summary: smeserver server and gateway - email module
 %define name smeserver-email
 Name: %{name}
 %define version 11.0.0
-%define release 5
+%define release 6
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -49,7 +49,6 @@ rm -rf $RPM_BUILD_ROOT
 (cd root ; find . -depth -print | cpio -dump $RPM_BUILD_ROOT)
 rm -f %{name}-%{version}-%{release}-filelist
 /sbin/e-smith/genfilelist $RPM_BUILD_ROOT       \
-    --dir /var/lock/fetchmail 'attr(755,qmailr,qmail)' \
     --dir '/var/log/smtp-auth-proxy' 'attr(2750,smelog,nofiles)' \
     --file '/usr/local/sbin/smtp-auth-proxy.pl' 'attr(0755,root,root)' \
     --dir '/home/e-smith/Maildir/.junkmail' 'attr(0700,admin,admin)' \
@@ -78,6 +77,9 @@ fi
 smeserver server and gateway software - email module.
 
 %changelog
+* Wed Apr 17 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-6.sme
+- change temp dir from /var/lock to /run/lock [SME: 12620]
+
 * Thu Apr 04 2024 Brian Read <brianr@koozali.org> 11.0.0-5.sme
 - Update createlinks to create smeserver-package-update event[SME: 12579]
 

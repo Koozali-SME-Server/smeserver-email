@@ -6,7 +6,7 @@
 	if ($status eq "enabled")
 	{
 	    $command = "/bin/su - qmailr -s /bin/bash -c \\\n";
-	    $command .= "\t\"FETCHMAILHOME=/var/lock/fetchmail";
+	    $command .= "\t\"FETCHMAILHOME=/run/lock/fetchmail";
 	    $command .= " /etc/fetchmail\"";
 
 	    if ($AccessType eq 'dialup')
