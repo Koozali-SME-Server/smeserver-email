@@ -4,7 +4,7 @@ Summary: smeserver server and gateway - email module
 %define name smeserver-email
 Name: %{name}
 %define version 11.0.0
-%define release 6
+%define release 7
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -25,7 +25,6 @@ Requires: perl(Net::SMTP)
 Requires: perl(Net::SMTP::SSL)
 Requires: perl(Authen::SASL)
 Requires: perl(Net::Server) >= 0.85 
-Requires: runit
 Requires: smeserver-formmagick >= 1.4.0-12
 Obsoletes: e-smith-smtp-authentication
 Obsoletes: e-smith-securemail
@@ -77,6 +76,12 @@ fi
 smeserver server and gateway software - email module.
 
 %changelog
+* Mon Dec 30 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-7.sme
+- fix CGI::param called in list context [SME: 12789]
+- update webmail settings for roundcube [SME: 12743]
+- remove requires runit [SME: 12566]
+- move action pseudonym-cleanup and migrate 10AdminEmail from smeserver-mini-qmail [SME: 12808]
+
 * Wed Apr 17 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-6.sme
 - change temp dir from /var/lock to /run/lock [SME: 12620]
 

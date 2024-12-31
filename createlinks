@@ -53,6 +53,14 @@ safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/smtp-aut
 event_link('fetchmail-migrate-fetchids', $event, '91');
 
 #--------------------------------------------------
+# actions for bootstrap-console-save event:
+# write config files and create startup link
+#--------------------------------------------------
+$event = "bootstrap-console-save";
+
+event_link("pseudonym-cleanup", $event, "03");
+
+#--------------------------------------------------
 # actions for domain-create event:
 # rewrite config files and restart server
 #--------------------------------------------------
@@ -75,21 +83,28 @@ $event = "email-update";
 
 safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/smtp-auth-proxy");
 event_link('fetchmail-migrate-fetchids', $event, '91');
+event_link("pseudonym-cleanup", $event, "30");
 
 #--------------------------------------------------
 # actions for group-create event:
 #--------------------------------------------------
 $event = "group-create";
 
+event_link("pseudonym-cleanup", $event, "03");
+
 #--------------------------------------------------
 # actions for group-delete event:
 #--------------------------------------------------
 $event = "group-delete";
 
+event_link("pseudonym-cleanup", $event, "03");
+
 #--------------------------------------------------
 # actions for group-modify event:
 #--------------------------------------------------
 $event = "group-modify";
+
+event_link("pseudonym-cleanup", $event, "03");
 
 #--------------------------------------------------
 # actions for user-create event:
@@ -127,12 +142,14 @@ event_link("systemd-reload", $event, "89");
 event_link("systemd-default", $event, "88");
 event_link('fetchmail-migrate-fetchids', $event, '91');
 safe_symlink("try-restart", "root/etc/e-smith/events/$event/services2adjust/smtp-auth-proxy");
+event_link("pseudonym-cleanup", $event, "03");
 
 #--------------------------------------------------
 # actions for pseudonym-{create,delete,modify}
 #--------------------------------------------------
 foreach $event ( qw(pseudonym-create pseudonym-modify pseudonym-delete) )
 {
+    event_link("pseudonym-cleanup", $event, "03");
 }
 
 
