@@ -4,7 +4,7 @@ Summary: smeserver server and gateway - email module
 %define name smeserver-email
 Name: %{name}
 %define version 11.0.0
-%define release 7
+%define release 8
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -76,6 +76,9 @@ fi
 smeserver server and gateway software - email module.
 
 %changelog
+* Tue Jan 07 2025 Brian Read <brianr@koozali.org> 11.0.0-8.sme
+- reload-or-restart postfix after pseudonym change [SME: 12863]
+
 * Mon Dec 30 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-7.sme
 - fix CGI::param called in list context [SME: 12789]
 - update webmail settings for roundcube [SME: 12743]
