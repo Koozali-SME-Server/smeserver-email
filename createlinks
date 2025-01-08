@@ -150,7 +150,6 @@ event_link("pseudonym-cleanup", $event, "03");
 foreach $event ( qw(pseudonym-create pseudonym-modify pseudonym-delete) )
 {
     event_link("pseudonym-cleanup", $event, "03");
-    safe_symlink("reload-or-restart", "root/etc/e-smith/events/$event/services2adjust/postfix");
 }
 
 
