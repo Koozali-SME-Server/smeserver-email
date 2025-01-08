@@ -4,7 +4,7 @@ Summary: smeserver server and gateway - email module
 %define name smeserver-email
 Name: %{name}
 %define version 11.0.0
-%define release 8
+%define release 9
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -76,6 +76,9 @@ fi
 smeserver server and gateway software - email module.
 
 %changelog
+* Wed Jan 08 2025 Brian Read <brianr@koozali.org> 11.0.0-9.sme
+- Revert change - reload should be in smeserver-postfix [SME: 12863]
+
 * Tue Jan 07 2025 Brian Read <brianr@koozali.org> 11.0.0-8.sme
 - reload-or-restart postfix after pseudonym change [SME: 12863]
 
