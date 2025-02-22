@@ -49,7 +49,6 @@ panel_link("pseudonyms", $panel);
 #--------------------------------------------------
 $event = "console-save";
 
-safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/smtp-auth-proxy");
 event_link('fetchmail-migrate-fetchids', $event, '91');
 
 #--------------------------------------------------
@@ -81,7 +80,6 @@ $event = "domain-delete";
 #--------------------------------------------------
 $event = "email-update";
 
-safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/smtp-auth-proxy");
 event_link('fetchmail-migrate-fetchids', $event, '91');
 event_link("pseudonym-cleanup", $event, "30");
 
@@ -141,7 +139,6 @@ $event = "smeserver-email-update";
 event_link("systemd-reload", $event, "89");
 event_link("systemd-default", $event, "88");
 event_link('fetchmail-migrate-fetchids', $event, '91');
-safe_symlink("try-restart", "root/etc/e-smith/events/$event/services2adjust/smtp-auth-proxy");
 event_link("pseudonym-cleanup", $event, "03");
 
 #--------------------------------------------------
