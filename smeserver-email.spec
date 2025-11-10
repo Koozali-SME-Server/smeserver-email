@@ -4,7 +4,7 @@ Summary: smeserver server and gateway - email module
 %define name smeserver-email
 Name: %{name}
 %define version 11.0.0
-%define release 13
+%define release 14
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -76,6 +76,9 @@ fi
 smeserver server and gateway software - email module.
 
 %changelog
+* Mon Nov 10 2025 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-14.sme
+- fix missing dash for untanting pseudonyms [SME: 13279]
+
 * Mon Nov 10 2025 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-13.sme
 - set fetchmail from service to  configuration [SME: 11367]
 

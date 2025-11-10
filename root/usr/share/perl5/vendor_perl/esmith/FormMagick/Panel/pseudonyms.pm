@@ -180,7 +180,7 @@ sub performCreatePseudonym  {
         	or $msg = "Error occurred while modifying pseudonym in database.";
 	}
     # Untaint $pseudonym before use in system()
-    ($pseudonym) = ($pseudonym =~ /([\w\p{L}.]+)/);
+    ($pseudonym) = ($pseudonym =~ /([\w\p{L}.-]+)/);
     system( "/sbin/e-smith/signal-event", "pseudonym-create", "$pseudonym",) 
         == 0 or $msg = "Error occurred while creating pseudonym.";
 
@@ -226,7 +226,7 @@ sub performModifyPseudonym {
         or $msg = "Error occurred while modifying pseudonym in database.";
 
     # Untaint $pseudonym before use in system()
-    ($pseudonym) = ($pseudonym =~ /([\w\p{L}.]+)/);
+    ($pseudonym) = ($pseudonym =~ /([\w\p{L}.-]+)/);
     system( "/sbin/e-smith/signal-event", "pseudonym-modify", "$pseudonym",)
         == 0 or $msg = "Error occurred while modifying pseudonym.";
 
@@ -276,7 +276,7 @@ sub performRemovePseudonym {
         or $msg = "Error occurred while changing pseudonym type.";
 
     # Untaint $pseudonym before use in system()
-    ($pseudonym) = ($pseudonym =~ /([\w\p{L}.]+)/);
+    ($pseudonym) = ($pseudonym =~ /([\w\p{L}.-]+)/);
     system( "/sbin/e-smith/signal-event", "pseudonym-delete", "$pseudonym") == 0
         or $msg = "Error occurred while removing pseudonym.";
 
