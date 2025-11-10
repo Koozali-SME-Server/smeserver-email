@@ -2,7 +2,7 @@
     my $popd = $DB->get("popd") or return;
 
     my $pop3 = $DB->get("pop3") || 
-	$DB->new_record("pop3", { type => "service" });
+	$DB->new_record("pop3", { type => "configuration" });
 
     $pop3->merge_props($popd->props);
 
