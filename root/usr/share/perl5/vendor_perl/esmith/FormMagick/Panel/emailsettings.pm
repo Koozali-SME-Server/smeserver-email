@@ -256,16 +256,17 @@ sub change_settings_delivery
 
     my $EmailUnknownUser = ($q->param('EmailUnknownUser') || 'returntosender');
 
-    $db->set_value('SMTPSmartHost', $q->param('SMTPSmartHost'));
+    $db->set_prop('postfix','SMTPSmartHost', $q->param('SMTPSmartHost'));
     $db->set_value('DelegateMailServer', $q->param('DelegateMailServer'));
     $db->set_value('EmailUnknownUser', $EmailUnknownUser);
 
-    my $proxy = $db->get('smtp-auth-proxy');
+    # get SMTPSmartHost
+    my $proxy = $db->get('postfix');
     my %props = $proxy->props;
 
-    for ( qw(Userid Passwd status) )
+    for ( qw(Userid Passwd Status) )
     {
-        $props{$_} = $q->param("SMTPAUTHPROXY_$_");
+        $props{"SMTPSmartHost$_"} = $q->param("SMTPAUTHPROXY_$_");
     }
 
     $proxy->merge_props(%props);

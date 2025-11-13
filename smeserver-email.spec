@@ -4,7 +4,7 @@ Summary: smeserver server and gateway - email module
 %define name smeserver-email
 Name: %{name}
 %define version 11.0.0
-%define release 14
+%define release 15
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -15,6 +15,7 @@ BuildRoot: /var/tmp/%{name}-%{version}-%{release}-buildroot
 Provides: e-smith-email = %{version}-%{release}
 Requires: smeserver-base >= 4.15.0-39
 Requires: smeserver-tinydns >= 1.0.0-5
+Requires: smeserver-postfix>= 1.0-14
 Requires: smeserver-smtpd
 Requires: smeserver-mta
 Requires: smeserver-pop3
@@ -76,6 +77,9 @@ fi
 smeserver server and gateway software - email module.
 
 %changelog
+* Thu Nov 13 2025 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-15.sme
+- cleanup of smtp-auth-proxy [SME: 12833]
+
 * Mon Nov 10 2025 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-14.sme
 - fix missing dash for untanting pseudonyms [SME: 13279]
 

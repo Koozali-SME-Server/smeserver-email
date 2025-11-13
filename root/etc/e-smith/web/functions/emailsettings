@@ -144,7 +144,7 @@ SKIP: {
     is ($adb->get('admin')->prop('ForwardAddress'), 'bob', "Set the value for Email");
 
     is ($db->get('EmailUnknownUser')->value(), 'returntosender', "Set the value for Email");
-    is ($db->get('SMTPSmartHost')->value(), 'foo.example.com', "Set the value for Smarthost");
+    is ($db->get('postfix')->prop('SMTPSmartHost'), 'foo.example.com', "Set the value for Smarthost");
     is ($db->get('pop3')->prop('access'), 'public', "Set the value for POPAccess");
     is ($db->get('horde')->prop('status'), 'enabled', "Set the value for web mail");
 }
@@ -269,7 +269,7 @@ __DATA__
         <field 
             type="literal" 
             id="state_SMTPSmartHost" 
-            value="get_value('SMTPSmartHost')">
+            value="get_prop('postfix','SMTPSmartHost')">
             <label>LABEL_SMARTHOST</label>
         </field>
 
@@ -487,16 +487,16 @@ __DATA__
             type="text" 
             id="SMTPSmartHost" 
             validation="validate_smarthost(), nonblank_if_smtpauth()"
-            value="get_value('SMTPSmartHost')">
+            value="get_prop('postfix','SMTPSmartHost')">
             <label>LABEL_SMARTHOST</label>
             <description>DESC_SMARTHOST</description>
         </field>
 
         <field 
             type="select" 
-            id="SMTPAUTHPROXY_status" 
+            id="SMTPAUTHPROXY_Status" 
             options="'enabled' => 'ENABLED', 'disabled' => 'DISABLED'"
-            value="get_prop('smtp-auth-proxy', 'status')">
+            value="get_prop('postfix', 'SMTPSmartHostStatus')">
             <label>LABEL_SMARTHOST_SMTPAUTH_STATUS</label>
         </field>
 
@@ -504,7 +504,7 @@ __DATA__
             type="text" 
             id="SMTPAUTHPROXY_Userid" 
             validation="nonblank_if_smtpauth()" 
-            value="get_prop('smtp-auth-proxy', 'Userid')">
+            value="get_prop('postfix', 'SMTPSmartHostUserid')">
             <label>LABEL_SMARTHOST_SMTPAUTH_USERID</label>
         </field>
 
@@ -512,7 +512,7 @@ __DATA__
             type="password" 
             id="SMTPAUTHPROXY_Passwd" 
             validation="nonblank_if_smtpauth()" 
-            value="get_prop('smtp-auth-proxy', 'Passwd')">
+            value="get_prop('postfix', 'SMTPSmartHostPasswd')">
             <label>LABEL_SMARTHOST_SMTPAUTH_PASSWD</label>
         </field>
 
