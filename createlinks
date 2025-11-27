@@ -36,14 +36,6 @@ for ( qw(/etc/pine.conf /etc/Muttrc) )
 }
 
 #--------------------------------------------------
-# functions for manager panel
-#--------------------------------------------------
-my $panel = "manager";
-
-panel_link("emailsettings", $panel);
-panel_link("pseudonyms", $panel);
-
-#--------------------------------------------------
 # actions for console-save event:
 # write config files and create startup link
 #--------------------------------------------------
