@@ -1,0 +1,3 @@
+# Only include selected header fields when forwarding messages.
+fwdretain subject date from to
+

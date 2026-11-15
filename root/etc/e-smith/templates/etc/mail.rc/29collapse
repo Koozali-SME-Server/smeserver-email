@@ -1,0 +1,3 @@
+# If threaded mode is activated, automatically collapse thread.
+set autocollapse
+

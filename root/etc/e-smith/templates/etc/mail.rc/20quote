@@ -1,0 +1,3 @@
+# Automatically quote the text of the message that is responded to.
+set quote
+

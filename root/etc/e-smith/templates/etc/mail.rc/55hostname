@@ -1,0 +1,4 @@
+# Append @host.domain to bare local usernames (From and To)
+set hostname={$qpsmtpd{HeloHost} || "$SystemName.$DomainName"}
+set append
+

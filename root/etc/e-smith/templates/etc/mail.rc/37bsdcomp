@@ -1,0 +1,3 @@
+# For Linux and BSD, this should be set.
+set bsdcompat
+

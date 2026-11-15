@@ -1,0 +1,4 @@
+# Display the recipients of messages sent by the user himself in
+# header summaries.
+set showto
+

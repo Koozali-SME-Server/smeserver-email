@@ -1,0 +1,4 @@
+# Do not forward to mbox by default since this is likely to be
+# irritating for most users today.
+set hold
+

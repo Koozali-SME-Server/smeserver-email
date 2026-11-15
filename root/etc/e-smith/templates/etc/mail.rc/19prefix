@@ -1,0 +1,3 @@
+# Quote the original message in replies by "> " as usual on the Internet.
+set indentprefix="> "
+
