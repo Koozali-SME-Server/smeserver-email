@@ -1,6 +1,6 @@
 {
     my %aliases;
-    my $domain=$qpsmtpd{HeloHost} || "$SystemName.$DomainName";
+    my $domain=$DomainName;
     $OUT = "";
 
     use esmith::AccountsDB;

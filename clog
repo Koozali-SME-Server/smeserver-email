@@ -1,0 +1,4 @@
+* Sat Nov 14 2026 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-18.sme
+- improve mailx usage [SME: 13651]
+  templated /etc/mail.rc
+  send using smtp, appending domain to From and To aliases.
